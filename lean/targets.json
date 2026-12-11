@@ -24,6 +24,30 @@
           "value": "题目询问恰好达到点数下界是否会迫使设计点在射影环面的加法下构成子群。"
         }
       },
+      "review": {
+        "boundary_cases": "In dimension one the slice consists of the zero tuple and the bound prescribes one point. Taking all four indices equal forces total weight one in every dimension. Any zero weight would leave a smaller design upon deletion and violate the paper’s bound at equality.",
+        "correspondence": {
+          "conclusion": "The carrier of an additive subgroup must equal the given finite point set. This is the structure inherited from the ambient projective torus in Section Three.",
+          "correspondence": "The Lean target takes the first coordinate to be zero for each representative. An angle exponential gives the character in Equation Five and the two permutations of a pair implement multiset equality.",
+          "definitions": "The projective torus is the quotient by the diagonal circle. Subtracting the first coordinate pointwise gives its additive representative model. Definition Two dot Five and Equation Five give the moment test.",
+          "hypotheses": "The dimension is a positive integer. The finite point set has exactly the lower bound on size and carries nonnegative point weights satisfying all second moment identities, with repeated indices allowed.",
+          "reviewer": "site-review-MrTI4o07faTAwcug-wfb3keb4PnUB2Os5_ZUdgNaWX0",
+          "scope": "The question concerns every design that attains the lower bound. The adjacent question quantifies over the existence of a design in each dimension. Conjecture Four dot Nine has a different cardinality and a distinct point overlap hypothesis.",
+          "source_statement": "The second question under Minimal projective toric designs on page sixteen asks whether a minimal projective toric two design must be a group."
+        },
+        "dependencies": "The correspondence uses the diagonal quotient of Definition Two dot Four, the finite sums from Definition Two dot Five and Equation Five, Proposition Two dot Thirteen for the bound, and the inherited group law of Section Three. The target imports Mathlib.",
+        "domains": "The target ranges over positive finite dimensions, finite sets of distinct angle tuples, real weights on their points, and ordered quadruples of coordinate indices.",
+        "evidence": {
+          "audit_sha256": "119d6aa38467b53e162c9b0c9e7218d0f9b4abe3d35dd5e58507fa8404546bb3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e958bc6cfd93d2395e492794f165688ef44332e46aa7d1b2a391e72563f8c36"
+        },
+        "nonvacuity": "The paper’s Example Four dot Two and Equation Twenty Three furnish a design attaining the bound in dimension three, so the hypotheses hold in at least one nontrivial dimension.",
+        "preparer": "site-publication-11b83eebe839fbccfd752e5b1da04208bf82fd9c",
+        "reviewer": "site-review-MrTI4o07faTAwcug-wfb3keb4PnUB2Os5_ZUdgNaWX0",
+        "source_sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f",
+        "target_digest": "e430587ae52420ce91151d8cfc6d10e9a66346d1c57106176f48eda810672389"
+      },
       "source": {
         "authors": [
           "Joseph T. Iosue",
@@ -37,7 +61,7 @@
         "revision": "11b83eebe839fbccfd752e5b1da04208bf82fd9c",
         "sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e430587ae52420ce91151d8cfc6d10e9a66346d1c57106176f48eda810672389"
     }
   }
