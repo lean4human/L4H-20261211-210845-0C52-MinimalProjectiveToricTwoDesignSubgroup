@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, if a finite projective toric two-design $X$ in $P(T^n)$ has exactly $n(n-1)+1$ points, must $X$ be a subgroup of the additive group $P(T^n)$?",
+      "id": "dimension-and-cardinality",
+      "lean_fragment": "∀ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n    (w : (Fin n → Real.Angle) → ℝ),\n    (∀ φ ∈ X, φ ⟨0, hn⟩ = 0) →\n    X.card = n * (n - 1) + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T=\\mathbb R/(2\\pi\\mathbb Z)$ and let $P(T^n)=T^n/T$, with $T$ embedded diagonally. Represent every point $\\varphi$ by its unique tuple with $\\varphi_1=0$.",
+      "id": "projective-torus-representatives",
+      "lean_fragment": "∀ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n    (w : (Fin n → Real.Angle) → ℝ),\n    (∀ φ ∈ X, φ ⟨0, hn⟩ = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weight function $w\\colon X\\to\\mathbb R_{\\ge 0}$ makes the finite set $X$ a projective toric two-design",
+      "id": "finite-nonnegative-weights",
+      "lean_fragment": "∀ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n    (w : (Fin n → Real.Angle) → ℝ),\n    (∀ φ ∈ X, φ ⟨0, hn⟩ = 0) →\n    X.card = n * (n - 1) + 1 →\n    (∀ φ ∈ X, 0 ≤ w φ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weight function $w\\colon X\\to\\mathbb R_{\\ge 0}$ makes the finite set $X$ a projective toric two-design if for every $a_1,a_2,b_1,b_2\\in\\{1,\\ldots,n\\}$ the following identity holds.\n\n$$\n\\sum_{\\varphi\\in X} w(\\varphi)\\, e^{\\mathrm{i}(\\varphi_{a_1}+\\varphi_{a_2}-\\varphi_{b_1}-\\varphi_{b_2})}\n=\n\\begin{cases}\n1 & \\text{if }\\{\\!\\{a_1,a_2\\}\\!\\}=\\{\\!\\{b_1,b_2\\}\\!\\},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe paired braces denote multisets, so repeated indices are allowed. The identity with all four indices equal gives $\\sum_{\\varphi\\in X}w(\\varphi)=1$. The subgroup question applies to every such weighted design.",
+      "id": "second-moment-equations",
+      "lean_fragment": "(∀ a₁ a₂ b₁ b₂ : Fin n,\n      let samePair := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n      let moment : ℂ :=\n        Finset.sum X (fun φ =>\n          (w φ : ℂ) * (Real.Angle.toCircle (φ a₁ + φ a₂ - φ b₁ - φ b₂) : ℂ))\n      (samePair → moment = 1) ∧ (¬ samePair → moment = 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paired braces denote multisets, so repeated indices are allowed. The identity with all four indices equal gives $\\sum_{\\varphi\\in X}w(\\varphi)=1$. The subgroup question applies to every such weighted design.",
+      "id": "total-mass",
+      "lean_fragment": "(∀ a₁ a₂ b₁ b₂ : Fin n,\n      let samePair := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n      let moment : ℂ :=\n        Finset.sum X (fun φ =>\n          (w φ : ℂ) * (Real.Angle.toCircle (φ a₁ + φ a₂ - φ b₁ - φ b₂) : ℂ))\n      (samePair → moment = 1) ∧ (¬ samePair → moment = 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must $X$ be a subgroup of the additive group $P(T^n)$?",
+      "id": "subgroup-conclusion",
+      "lean_fragment": "∃ H : AddSubgroup (Fin n → Real.Angle),\n      (H : Set (Fin n → Real.Angle)) = (X : Set (Fin n → Real.Angle))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11b83eebe839fbccfd752e5b1da04208bf82fd9c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the weighted second moment identities and the exact size condition for a finite design. It asks whether the given set is the carrier of an additive subgroup of the projective torus.",
+      "credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg, and Alexey V. Gorshkov posed the question on page sixteen. They proved the size bound and exhibited a three dimensional design that attains it.",
+      "motivation": "The paper links cyclic designs that attain the size bound to dense modular Sidon sets. The authors ask whether attaining the bound forces the point set to be a subgroup of the projective torus.",
+      "statement": "For every positive integer $n$, if a finite projective toric two-design $X$ in $P(T^n)$ has exactly $n(n-1)+1$ points, must $X$ be a subgroup of the additive group $P(T^n)$?",
+      "title": "Must a projective toric two-design that attains the size lower bound be a subgroup?"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限集及其点权表达二阶矩条件和点数下界等号，并询问整个设计点集是否为射影环面某个加法子群的底集。",
+      "credit": "Joseph T. Iosue、T. C. Mooney、Adam Ehrenberg 和 Alexey V. Gorshkov 在论文第十六页提出本问。他们证明了点数下界，并给出一个达到下界的三维设计。",
+      "motivation": "论文将达到点数下界的循环群设计与稠密模西东集联系起来。原题询问恰好达到下界这一条件是否足以迫使设计点带有原有加法下的子群结构。",
+      "statement": "对每个正整数 $n$，如果 $P(T^n)$ 中的有限射影环面二设计 $X$ 恰有 $n(n-1)+1$ 个点，那么 $X$ 必为加法群 $P(T^n)$ 的子群吗？",
+      "title": "达到点数下界的射影环面二设计必为子群吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-210845-0C52-MinimalProjectiveToricTwoDesignSubgroup",
+  "review_scope": {
+    "boundary_cases": "In dimension one the slice consists of the zero tuple and the bound prescribes one point. Taking all four indices equal forces total weight one in every dimension. Any zero weight would leave a smaller design upon deletion and violate the paper’s bound at equality.",
+    "correspondence": {
+      "conclusion": "The carrier of an additive subgroup must equal the given finite point set. This is the structure inherited from the ambient projective torus in Section Three.",
+      "correspondence": "The Lean target takes the first coordinate to be zero for each representative. An angle exponential gives the character in Equation Five and the two permutations of a pair implement multiset equality.",
+      "definitions": "The projective torus is the quotient by the diagonal circle. Subtracting the first coordinate pointwise gives its additive representative model. Definition Two dot Five and Equation Five give the moment test.",
+      "hypotheses": "The dimension is a positive integer. The finite point set has exactly the lower bound on size and carries nonnegative point weights satisfying all second moment identities, with repeated indices allowed.",
+      "reviewer": "site-review-MrTI4o07faTAwcug-wfb3keb4PnUB2Os5_ZUdgNaWX0",
+      "scope": "The question concerns every design that attains the lower bound. The adjacent question quantifies over the existence of a design in each dimension. Conjecture Four dot Nine has a different cardinality and a distinct point overlap hypothesis.",
+      "source_statement": "The second question under Minimal projective toric designs on page sixteen asks whether a minimal projective toric two design must be a group."
+    },
+    "dependencies": "The correspondence uses the diagonal quotient of Definition Two dot Four, the finite sums from Definition Two dot Five and Equation Five, Proposition Two dot Thirteen for the bound, and the inherited group law of Section Three. The target imports Mathlib.",
+    "domains": "The target ranges over positive finite dimensions, finite sets of distinct angle tuples, real weights on their points, and ordered quadruples of coordinate indices.",
+    "nonvacuity": "The paper’s Example Four dot Two and Equation Twenty Three furnish a design attaining the bound in dimension three, so the hypotheses hold in at least one nontrivial dimension.",
+    "preparer": "site-publication-11b83eebe839fbccfd752e5b1da04208bf82fd9c",
+    "reviewer": "site-review-MrTI4o07faTAwcug-wfb3keb4PnUB2Os5_ZUdgNaWX0",
+    "source_sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f",
+    "target_digest": "e430587ae52420ce91151d8cfc6d10e9a66346d1c57106176f48eda810672389"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph T. Iosue",
+      "T. C. Mooney",
+      "Adam Ehrenberg",
+      "Alexey V. Gorshkov"
+    ],
+    "locator": "Page sixteen, Section Five, final sentence of the second paragraph under Minimal projective toric designs.",
+    "path": "README.md",
+    "prior_credit": "Iosue, Mooney, Ehrenberg, and Gorshkov posed the subgroup question. They established the size bound in Proposition Two dot Thirteen and gave an explicit seven-point design in Example Four dot Two.",
+    "revision": "11b83eebe839fbccfd752e5b1da04208bf82fd9c",
+    "sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f"
+  },
+  "source_digest": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f",
+  "sources": {
+    "README.md": {
+      "sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n    (w : (Fin n → Real.Angle) → ℝ),\n    (∀ φ ∈ X, φ ⟨0, hn⟩ = 0) →\n    X.card = n * (n - 1) + 1 →\n    (∀ φ ∈ X, 0 ≤ w φ) →\n    (∀ a₁ a₂ b₁ b₂ : Fin n,\n      let samePair := (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁)\n      let moment : ℂ :=\n        Finset.sum X (fun φ =>\n          (w φ : ℂ) * (Real.Angle.toCircle (φ a₁ + φ a₂ - φ b₁ - φ b₂) : ℂ))\n      (samePair → moment = 1) ∧ (¬ samePair → moment = 0)) →\n    ∃ H : AddSubgroup (Fin n → Real.Angle),\n      (H : Set (Fin n → Real.Angle)) = (X : Set (Fin n → Real.Angle))\n",
+    "state": "preparing",
+    "target_digest": "e430587ae52420ce91151d8cfc6d10e9a66346d1c57106176f48eda810672389"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At dimension one the stated polynomial count is one. Natural subtraction of one agrees with the predecessor intended by the source in every permitted dimension.",
+      "clause": "dimension-and-cardinality",
+      "conclusion": "The point count is an antecedent in the assertion that all designs at the bound have the subgroup property.",
+      "definitions": "The size is the cardinality of a finite set of angle tuples. A finite set counts distinct representatives of quotient points exactly once.",
+      "dependencies": "The specialization of Proposition Two dot Thirteen is spelled out on page sixteen and again in the discussion of dense Sidon sets in Section Three.",
+      "hypotheses": "The point count equals the product of the dimension and its predecessor, plus one. Proposition Two dot Thirteen gives this bound for order two.",
+      "nonvacuity": "Example Four dot Two exhibits seven distinct points in dimension three and attains the asserted size.",
+      "quantifiers": "The universal dimension binder is restricted to positive natural numbers. For each such dimension the claim covers every finite point set and weight function satisfying the assumptions.",
+      "scope_and_credit": "Iosue, Mooney, Ehrenberg, and Gorshkov ask about attaining their size lower bound in the second paragraph of the minimal design discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension one the entire additive slice represents the single quotient class, and in all positive dimensions equality of representatives means equality of classes.",
+      "clause": "projective-torus-representatives",
+      "conclusion": "Since the first coordinate slice is closed under addition and inverses, the subgroup assertion in the ambient function group is equivalent to the subgroup assertion in the projective torus.",
+      "definitions": "Taking the difference of each coordinate and the first identifies each diagonal coset with one tuple whose first coordinate is zero. This identification is additive.",
+      "dependencies": "Definition Two dot Four supplies the diagonal quotient. The discussion before Equation Five chooses the same first coordinate slice.",
+      "hypotheses": "The ambient real angle type is the quotient of the reals by the period of the complex exponential. The positive dimension permits the first coordinate in Lean.",
+      "nonvacuity": "Every tuple in the three dimensional construction of Equation Twenty Three is already in this slice.",
+      "quantifiers": "The first coordinate requirement applies to each point of the finite set in every positive dimension.",
+      "scope_and_credit": "The paper’s choice of a representative is made within each coset. It places no identity membership condition on the entire design.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If any point had zero mass, deleting it would preserve the moment test and contradict the size bound at equality. Allowing nonnegative masses therefore gives the intended saturation cases.",
+      "clause": "finite-nonnegative-weights",
+      "conclusion": "Every choice of point weights that realizes the required moments gives the same subgroup question for the underlying set.",
+      "definitions": "The measure of a finite design is specified by its nonnegative masses at the points. Any such mass function on the finite set extends to an ambient real function.",
+      "dependencies": "Definition Two dot Five uses a measure, and the proof of Proposition Two dot Thirteen writes its integral over a finite design as a weighted sum.",
+      "hypotheses": "Nonnegativity holds at each point. A weight outside the design is immaterial since every moment sums only over the design.",
+      "nonvacuity": "The seven points in Equation Twenty Three with equal masses provide a concrete choice of weights that meets the hypotheses.",
+      "quantifiers": "The target quantifies over real functions on all tuples, with the sign condition and every use of the weights restricted to the finitely many members of the design.",
+      "scope_and_credit": "The universal choice of weights reflects the paper’s measure formulation. Proposition Two dot Fourteen derives uniform weights for even order at the bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permutation test preserves multiplicities. When all indices coincide the exponent is zero and the only required value for the moment is one.",
+      "clause": "second-moment-equations",
+      "conclusion": "The universally quantified equations are the design hypothesis from which the subgroup property is asked to follow.",
+      "definitions": "The angle expression has two positive phases and two negative phases. Its unit complex exponential is the character appearing in the specialized Haar moment identity.",
+      "dependencies": "Equation Five specializes from arbitrary order to order two. The finite measure turns its integral into the same complex weighted sum used in Lean.",
+      "hypotheses": "Equality of two index multisets holds exactly when the indices match in order or after a swap. The antecedent requires moment one for equality and zero for inequality.",
+      "nonvacuity": "The paper’s seven point design satisfies these moment equations with uniform mass, including the equations with repeated indices.",
+      "quantifiers": "Every ordered choice of four coordinate indices is quantified, including choices with repeated entries.",
+      "scope_and_credit": "The identity belongs to the authors’ definition of a projective toric design. The overlap condition used later for mutually unbiased bases is separate from the defining moments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive dimension condition guarantees that an index exists even in dimension one, where the sole design point consequently has weight one.",
+      "clause": "total-mass",
+      "conclusion": "The asserted total mass of one follows from the design hypothesis, leaving the conclusion about the point set as the remaining obligation.",
+      "definitions": "The complex exponential of the zero angle is one, so the selected moment is the sum of the real point weights after casting into the complex numbers.",
+      "dependencies": "Equation Five computes the moment of the constant character from unit normalized Haar measure. The real to complex inclusion preserves the resulting equality.",
+      "hypotheses": "The equal multiset branch of the existing moment hypothesis supplies normalization in every design.",
+      "nonvacuity": "A uniform mass of one seventh on the construction in Example Four dot Two gives total mass one.",
+      "quantifiers": "For each positive dimension choose a single coordinate and use it in all four positions of the universal moment clause.",
+      "scope_and_credit": "The normalization is inherent in the authors’ moment definition and follows from a particular choice of indices in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the single permitted point is the identity. In larger dimensions the hypothesis constrains each point’s first coordinate and does not prescribe identity membership.",
+      "clause": "subgroup-conclusion",
+      "conclusion": "The proposition asserts that the given design inherits the additive group structure. Carrier equality transfers the identity, addition, and inverse laws to exactly those points.",
+      "definitions": "The ambient group is pointwise addition of angle tuples. Its first coordinate zero slice is an additive subgroup and realizes the diagonal quotient model.",
+      "dependencies": "The opening of Section Three defines a group toric design as a design inheriting the group structure of the projective torus.",
+      "hypotheses": "The assumptions fix the design whose subgroup property is tested. Choosing representatives of its points preserves its ambient group law.",
+      "nonvacuity": "The unshifted design in the paper’s Equation Twenty Three attains the bound and is itself a subgroup in dimension three.",
+      "quantifiers": "For each design satisfying the hypotheses the conclusion demands an additive subgroup with that exact design as its carrier.",
+      "scope_and_credit": "The frozen conclusion records the affirmative proposition behind the authors’ page sixteen question. Its negation would require a design at the bound that fails the subgroup property.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e958bc6cfd93d2395e492794f165688ef44332e46aa7d1b2a391e72563f8c36",
+  "repository": "lean4human/L4H-20261211-210845-0C52-MinimalProjectiveToricTwoDesignSubgroup",
+  "reviewer_operation": "site-review-MrTI4o07faTAwcug-wfb3keb4PnUB2Os5_ZUdgNaWX0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source question is the last sentence of the second paragraph under Minimal projective toric designs on page sixteen. Its size condition comes from the immediately preceding text and Proposition Two dot Thirteen. Definition Two dot Four and the first coordinate representative used before Equation Five identify the ambient additive group. Definition Two dot Five and Equation Five give every weighted second moment, including repeated indices and mass normalization. The opening of Section Three supplies the inherited subgroup property. The question uses the exact carrier of a design attaining the lower bound. Existence in all dimensions is asked separately in the preceding paragraph, and Conjecture Four dot Nine uses the square of the dimension together with its overlap hypothesis.",
+  "source_digest": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f",
+  "target_id": "proposition"
+}
