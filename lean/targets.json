@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-210845-0C52-MinimalProjectiveToricTwoDesignSubgroup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, if a finite projective toric two-design $X$ in $P(T^n)$ has exactly $n(n-1)+1$ points, must $X$ be a subgroup of the additive group $P(T^n)$?",
+          "title": "Must a projective toric two-design that attains the size lower bound be a subgroup?",
+          "value": "The question asks whether exact attainment of the size bound forces the design points to form a subgroup of the projective torus."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，如果 $P(T^n)$ 中的有限射影环面二设计 $X$ 恰有 $n(n-1)+1$ 个点，那么 $X$ 必为加法群 $P(T^n)$ 的子群吗？",
+          "title": "达到点数下界的射影环面二设计必为子群吗？",
+          "value": "题目询问恰好达到点数下界是否会迫使设计点在射影环面的加法下构成子群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph T. Iosue",
+          "T. C. Mooney",
+          "Adam Ehrenberg",
+          "Alexey V. Gorshkov"
+        ],
+        "locator": "Page sixteen, Section Five, final sentence of the second paragraph under Minimal projective toric designs.",
+        "path": "README.md",
+        "prior_credit": "Iosue, Mooney, Ehrenberg, and Gorshkov posed the subgroup question. They established the size bound in Proposition Two dot Thirteen and gave an explicit seven-point design in Example Four dot Two.",
+        "revision": "11b83eebe839fbccfd752e5b1da04208bf82fd9c",
+        "sha256": "dea2da9fb21d23c49c0c9093b024ed0819cb9cf2e76b9b4c2148561a88912c2f"
+      },
+      "state": "preparing",
+      "target_digest": "e430587ae52420ce91151d8cfc6d10e9a66346d1c57106176f48eda810672389"
+    }
+  }
 }
